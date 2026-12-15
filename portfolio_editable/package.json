@@ -1,0 +1,15 @@
+{
+  "name": "andrea-bonilla-portfolio-2026",
+  "private": true,
+  "description": "Portfolio 2026 — HTML generado con Python, exportado a PDF con Playwright",
+  "scripts": {
+    "render": "node scripts/render.js build both",
+    "shots": "node scripts/render.js build shots",
+    "pdf": "node scripts/render.js build pdf",
+    "all": "python3 scripts/make_all.py",
+    "cv": "python3 cv/cv.py cv/out && node cv/render_cv.js cv/out"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

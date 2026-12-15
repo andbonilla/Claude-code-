@@ -1,0 +1,111 @@
+# ----- Cuba Libre case study — presentation after "Sodapik" (bilingual ES / EN, original artwork untouched)
+CL_AQUA = "css:background:radial-gradient(120% 90% at 78% 30%, #2BC6E8 0%, #1398CF 30%, #0C5FA6 62%, #0A2F6B 100%)"
+A3 = 'assets/cl3/'
+def col2(x, y, w, es, en):
+    return (f'<div class="sp-col2" style="left:{x}px;top:{y}px;width:{w}px">'
+            f'<div><h3>{es[0]}</h3><p>{es[1]}</p></div><div><h3>{en[0]}</h3><p>{en[1]}</p></div></div>')
+def stack(x, y, w, es, en):
+    return (f'<div class="sp-stack" style="left:{x}px;top:{y}px;width:{w}px">'
+            f'<div><h3>{es[0]}</h3><p>{es[1]}</p></div><div class="en"><h3>{en[0]}</h3><p>{en[1]}</p></div></div>')
+def art(src, x, y, w, h, cls=''):
+    return f'<div class="sp-art {cls}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background-image:url({A3}{src}.jpg)"></div>'
+def cap(x, y, w, es, en, num=''):
+    n = f'<em>{num}</em>' if num else ''
+    return f'<div class="sp-cap" style="left:{x}px;top:{y}px;width:{w}px">{n}<span>{es}</span><span class="en">{en}</span></div>'
+SEC = 'Advertising · Cuba Libre'
+
+# CL1 — opener: the brand's own colour, title, intro, the fridge header as the product line-up
+page(CL_AQUA, f"""
+<div class="sp-kick" style="left:96px;top:150px">Punto de venta y vía pública <i>/</i> Point of sale &amp; out-of-home</div>
+<h2 class="sp-title" style="left:90px;top:186px">Cuba Libre</h2>
+{col2(100, 380, 1080,
+  ('Fórmula Original, Panamá.', 'Artes para los tres cócteles listos para tomar de la marca — Piña Colada, Mojito y Rum &amp; Cola — en su 30 aniversario.'),
+  ('Fórmula Original, Panama.', "Artwork for the brand's three ready-to-drink cocktails — Piña Colada, Mojito and Rum &amp; Cola — for its 30th anniversary."))}
+<div class="sp-meta" style="left:1330px;top:392px"><div><em>Cliente / Client</em>Cuba Libre Panamá</div><div><em>Rol / Role</em>Diseño gráfico · Graphic design</div></div>
+{art('banner', 96, 610, 1728, 415)}
+{cap(96, 1036, 900, 'Cabecera de refrigerador · 4:1', 'Fridge header · 4:1')}
+""", section=SEC)
+
+# CL2 — the strategy, with the creative line as a big quote
+page('bg_plain_m', f"""
+{col2(96, 160, 1560,
+  ('La estrategia.', 'En el calor de Panamá la gente elige con los ojos: la lata que se ve más fría gana la compra por impulso, en un refrigerador lleno de competencia. Por eso cada pieza vende la sensación de frío — escarcha, condensación, splash y la fruta de cada sabor — y la lata siempre es la protagonista.'),
+  ('The strategy.', "In Panama's heat people choose with their eyes: the can that looks coldest wins the impulse buy, in a fridge full of competitors. So every piece sells the sensation of cold — frost, condensation, splash and the fruit of each flavor — and the can is always the hero."))}
+<div class="sp-quote" style="left:90px;top:560px">« Vender el frío,<br>no la lata. »</div>
+<div class="sp-quote-en" style="left:100px;top:842px">“Sell the cold, not the can.”</div>
+{cap(100, 912, 600, 'Línea creativa', 'Creative line')}
+""", section=SEC)
+
+# CL3 — the pieces, flat, side by side
+H = 840
+pcs = [('cooler', 880/1700), ('lateral_nevera', 479/1700), ('lateral_refri', 479/1700), ('poster2', 283/980)]
+x = 96; row = ''
+for i, (n, r) in enumerate(pcs, 1):
+    w = round(H*r); row += art(n, x, 150, w, H, 'flat') + f'<div class="sp-num" style="left:{x}px;top:{150+H+14}px">0{i}</div>'; x += w + 36
+page('bg_plain', f"""
+{row}
+{stack(1420, 150, 404,
+  ('Las piezas.', 'Estos artes fueron diseñados especialmente para Cuba Libre Panamá y utilizados en la impresión de refrigeradores y vallas publicitarias. Inspirados en la esencia refrescante y auténtica de la marca.'),
+  ('The pieces.', "Artwork designed for Cuba Libre Panamá and printed on store fridges and billboards, inspired by the brand's fresh, authentic spirit."))}
+<div class="sp-list" style="left:1420px;top:760px">
+  <div><em>01</em><span>Cooler</span><span class="en">Cooler wrap</span></div>
+  <div><em>02</em><span>Lateral de refrigerador · 505 × 1792 mm</span><span class="en">Fridge side panel</span></div>
+  <div><em>03</em><span>Lateral de refrigerador · 505 × 1792 mm</span><span class="en">Fridge side panel</span></div>
+  <div><em>04</em><span>Afiche vertical</span><span class="en">Vertical poster</span></div>
+</div>
+""", section=SEC)
+
+# CL4 — the can, annotated
+notes = [((500, 276), 360, '01', 'Sello 30 años', '30th anniversary seal', 'El aniversario como sello de confianza.', 'The anniversary as a seal of trust.'),
+         ((548, 492), 500, '02', 'Marca', 'Wordmark', 'Cuba en rojo, Libre en azul: se lee a distancia.', 'Cuba in red, Libre in navy: readable from afar.'),
+         ((566, 646), 640, '03', 'Sabor', 'Flavor', 'Cada sabor vive dentro del triángulo dorado.', 'Each flavor lives inside the gold triangle.'),
+         ((612, 752), 780, '04', 'Condensación', 'Condensation', 'Gotas sobre el aluminio: el frío se ve antes de tocarla.', 'Drops on the aluminium: you see the cold before you touch it.')]
+svg = '<svg class="sp-lines" viewBox="0 0 1920 1080">' + ''.join(
+    f'<line x1="{px}" y1="{py}" x2="1000" y2="{ty+16}"/><circle cx="{px}" cy="{py}" r="7"/>' for (px, py), ty, *_ in notes) + '</svg>'
+ann = ''.join(f'<div class="sp-note" style="top:{ty}px"><em>{n}</em><div><b>{t_es} <i>/ {t_en}</i></b><span>{d_es}</span><span class="en">{d_en}</span></div></div>'
+              for _, ty, n, t_es, t_en, d_es, d_en in notes)
+page('bg_plain_z', f"""
+{art('can', 0, 0, 960, 1080, 'bleed')}
+{svg}
+{col2(1016, 150, 808, ('La lata.', 'Producto real, fotografiado y retocado.'), ('The can.', 'The real product, shot and retouched.'))}
+{ann}
+""", section=SEC)
+
+# CL5 — in context: door wrap and billboard
+page('bg_plain_m', f"""
+{stack(96, 150, 560,
+  ('En el punto de venta.', 'El mismo key visual escalado del refrigerador a la calle, para que la marca se reconozca en cada paso de la compra.'),
+  ('At the point of sale.', 'One key visual scaled from the fridge to the street, so the brand is recognized at every step of the purchase.'))}
+{art('fridge', 896, 140, 451, 860)}
+{art('billboard', 1373, 140, 451, 860)}
+{cap(896, 1014, 451, 'Vinil de puerta', 'Door wrap', '01')}
+{cap(1373, 1014, 451, 'Valla publicitaria', 'Billboard', '02')}
+""", section=SEC)
+
+# CL6 — on Instagram: story, feed post, profile
+ICON = {'heart': '<path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 5.4 3.2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/>',
+        'chat': '<path d="M20.5 12a8.5 8.5 0 1 1-3.4-6.8 8.5 8.5 0 0 1 3.4 6.8zm0 0-.9 5.6 1.4 2.9-3.4-.8"/>',
+        'send': '<path d="M22 3 9.5 13.2M22 3l-7 18-3.5-7.8L3 10z"/>',
+        'save': '<path d="M19 21l-7-5-7 5V4h14z"/>'}
+def ico(n): return f'<svg viewBox="0 0 24 24">{ICON[n]}</svg>'
+handle = '<div class="ig-user"><i style="background-image:url(' + A3 + 'avatar.jpg)"></i><b>cubalibre</b><small>Panamá</small></div>'
+grid = ''.join(f'<i style="background-image:url({A3}t{k}.jpg)"></i>' for k in range(1, 10))
+ph_story = (f'<div class="sp-phone" style="left:640px;top:170px"><div class="sp-screen" style="background-image:url({A3}story_9x16.jpg);background-size:cover;background-position:center">'
+            f'<div class="ig-bars"><i class="on"></i><i></i><i></i></div>{handle}</div></div>')
+ph_feed = (f'<div class="sp-phone" style="left:1052px;top:170px"><div class="sp-screen dark">'
+           f'<div class="ig-top">{handle}</div><div class="ig-post" style="background-image:url({A3}feed_4x5.jpg)"></div>'
+           f'<div class="ig-act">{ico("heart")}{ico("chat")}{ico("send")}<span></span>{ico("save")}</div>'
+           f'<p class="ig-cap"><b>cubalibre</b> Fríos desde 1991. Piña Colada, Mojito y Rum &amp; Cola.</p></div></div>')
+ph_prof = (f'<div class="sp-phone" style="left:1464px;top:170px"><div class="sp-screen dark">'
+           f'<div class="ig-prof"><i style="background-image:url({A3}avatar.jpg)"></i><div><b>cubalibre</b><span>Fórmula Original · Panamá</span></div></div>'
+           f'<div class="ig-grid">{grid}</div></div></div>')
+page('bg_plain', f"""
+{stack(96, 150, 470,
+  ('En redes.', 'El key visual adaptado a Instagram en tres formatos — story 9:16, feed 4:5 y 1:1 — sin cambiar el arte original.'),
+  ('On social.', 'The key visual adapted to Instagram in three formats — 9:16 story, 4:5 and 1:1 feed — without changing the original art.'))}
+{ph_story}{ph_feed}{ph_prof}
+{cap(640, 934, 360, 'Story', '9:16', '01')}
+{cap(1052, 934, 360, 'Feed', '4:5', '02')}
+{cap(1464, 934, 360, 'Perfil', 'Profile · 1:1 &amp; 3:4', '03')}
+""", section=SEC)
+

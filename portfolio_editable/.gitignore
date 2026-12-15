@@ -1,0 +1,5 @@
+node_modules/
+build/shots/
+build/*.pdf
+build/pdf/
+cv/out/
