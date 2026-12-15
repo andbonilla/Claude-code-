@@ -524,7 +524,7 @@ div.sim-btn b, div.lbtn b { font-weight: 700; }
 .end-co em .star { width: 14px; height: 14px; fill: var(--lav); }
 .end-co b { display: block; font-size: 34px; font-weight: 700; margin-top: 12px; letter-spacing: -.01em; }
 .end-co span { display: block; font-size: 20px; color: var(--muted); margin-top: 4px; }
-.end-list { border-top: 2px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 14px; }
+.end-list { border-top: 2px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
 .end-list div { display: flex; align-items: center; gap: 18px; font-size: 24px; font-weight: 400; white-space: nowrap; }
 .end-list svg { width: 28px; height: 28px; color: var(--lav); flex: none; }
 .end-lead .ell { margin-left: 4px; }

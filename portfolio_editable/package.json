@@ -7,7 +7,8 @@
     "shots": "node scripts/render.js build shots",
     "pdf": "node scripts/render.js build pdf",
     "all": "python3 scripts/make_all.py",
-    "cv": "python3 cv/cv.py cv/out && node cv/render_cv.js cv/out"
+    "cv": "python3 cv/cv.py cv/out && node cv/render_cv.js cv/out",
+    "cover": "python3 cv/cover.py cv/out && node cv/render_cover.js cv/out"
   },
   "dependencies": {
     "playwright": "1.63.0"

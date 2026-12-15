@@ -9,13 +9,13 @@ Contexto para Claude. Léelo completo antes de tocar nada.
   1. Regenera.
   2. Mira tú mismo las páginas afectadas en `build/shots/`.
   3. Enséñaselas antes de darlo por terminado.
-- **Privacidad:** su correo y su teléfono (+503 7911-9681) aparecen en las páginas 1, 2 y 59 y en el CV, y su foto en la página 2 y en el CV. No envíes sus datos ni su foto a servicios externos sin su permiso.
+- **Privacidad:** su correo, su teléfono (+503 7911-9681) y su Instagram (@andbonilla__) aparecen en las páginas 1, 2 y 59, en el CV y en la carta de presentación, y su foto en la página 2 y en el CV. No envíes sus datos ni su foto a servicios externos sin su permiso.
 - **Git:** no hagas commit ni push sin que ella lo apruebe explícitamente.
 
 ## Qué es este proyecto
 - Es un portfolio PDF de **59 páginas** en 16:9 (1920×1080).
 - Se escribe como HTML generado con Python y se exporta con Playwright (Chromium).
-- Hay 4 versiones del portfolio y un CV en dos idiomas.
+- Hay 4 versiones del portfolio, un CV y una carta de presentación en dos idiomas.
 
 | Archivo | Qué es |
 |---|---|
@@ -25,6 +25,7 @@ Contexto para Claude. Léelo completo antes de tocar nada.
 | `scripts/make_all.py` | Genera las 4 versiones en `build/pdf/`. |
 | `scripts/i18n/es.json` | Diccionario EN→ES. Se aplica a cada nodo de texto del HTML ya generado. |
 | `cv/cv.py`, `cv/render_cv.js` | CV en tamaño carta, una página, EN y ES. Usa solo datos que ya están en el portfolio. |
+| `cv/cover.py`, `cv/render_cover.js` | Carta de presentación, una página, EN y ES, basada en la referencia que ella envió. `cover.py <out> "Empresa"` pone el nombre de la empresa en el saludo. Solo datos del CV y el portfolio: no inventes logros. |
 
 ### Cómo está escrito build.py
 - `page(bg, body, section, dark, header)` añade una página.
@@ -55,7 +56,7 @@ Contexto para Claude. Léelo completo antes de tocar nada.
 | 21–38 | Advertising: L'Occitane, Krispy Kreme, Sesderma, Cuba Libre |
 | 39–46 | 3D & Motion: L'Occitane motion + Suiza, Sesderma motion, Mario Badescu (render + proceso), Labial |
 | 47–57 | Branding: Kixon, Super Teicita, Nailsy Room, LeBetique |
-| 58–59 | Motion files, Gracias / contacto (correo, teléfono, LinkedIn, Behance, ubicación y su empresa RAKS Office, siguiendo la referencia que ella envió) |
+| 58–59 | Motion files, Gracias / contacto (correo, teléfono, LinkedIn, Instagram, Behance, ubicación y su empresa RAKS Office con raksoffice.com, siguiendo la referencia que ella envió) |
 
 En la versión "Publicidad primero", Advertising va antes que E-commerce. Todo lo demás es igual.
 
@@ -69,7 +70,7 @@ En la versión "Publicidad primero", Advertising va antes que E-commerce. Todo l
 ## Pendientes
 - **Proyectos por agregar:** Calzado Cyber Monday y Tarjetas Credisiman. Ella aún no envía los archivos.
 - **CV, proyectos sin cargo asignado:** L'Occitane, Sesderma, Krispy Kreme, Cuba Libre, branding y 3D están en "Selected projects" porque no se sabe a qué trabajo corresponde cada uno. Pregúntale si los pasa bajo un cargo.
-- **Instagram y web:** la página de cierre y el CV no los llevan. Agrégalos si ella los da.
+- **Web:** es el siguiente paso, todavía sin plataforma ni dominio. Cuando exista, agrégala al cierre (p59), al CV y a la línea "Portfolio:" de la carta (hoy apunta a Behance).
 - **Errores en sus artes** (avisados, sin corregir porque son sus artes):
   - "Perzonaliza" en el mail de adidas.
   - "año.La" en Kixon.

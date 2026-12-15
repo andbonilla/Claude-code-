@@ -24,6 +24,7 @@ La primera vez necesitas instalar algunas herramientas. Claude puede hacerlo por
 | Las 4 versiones del portfolio (EN/ES × E-commerce primero / Publicidad primero) | `python3 scripts/make_all.py` | `build/pdf/` |
 | Una sola versión | `python3 scripts/build.py build es adv` y después `npm run pdf` | `build/Andrea_Bonilla_Portfolio_2026.pdf` |
 | El CV en inglés y en español | `npm run cv` | `cv/out/` |
+| La carta de presentación en inglés y en español | `npm run cover` (o `python3 cv/cover.py cv/out "Empresa"` para ponerle el nombre de una empresa, y después `node cv/render_cover.js cv/out`) | `cv/out/` |
 
 Para una sola versión, el primer valor es el idioma (`en` o `es`) y el segundo el orden (`ecom` o `adv`). En Windows escribe `python` en lugar de `python3`.
 
@@ -32,6 +33,6 @@ Para una sola versión, el primer valor es el idioma (`en` o `es`) y el segundo 
 |---|---|
 | `scripts/` | Código del portfolio: `build.py` (textos y maquetación), `style.css` (estilo), `render.js` (exporta PNG y PDF) y `make_all.py` (genera las 4 versiones). |
 | `scripts/i18n/es.json` | Traducción al español: cada texto en inglés con su versión en español. |
-| `cv/` | El CV: `cv.py` tiene los textos en los dos idiomas y `render_cv.js` lo exporta a PDF. |
+| `cv/` | El CV y la carta de presentación: `cv.py` y `cover.py` tienen los textos en los dos idiomas; `render_cv.js` y `render_cover.js` los exportan a PDF. |
 | `build/assets/` | Las imágenes que usa cada página. |
 | `extras/` | Material de referencia: scripts con los que se prepararon imágenes y videos, y fuentes. |

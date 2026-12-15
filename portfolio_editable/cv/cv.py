@@ -123,7 +123,7 @@ body { font-family: 'Poppins', sans-serif; color: #1B1640; -webkit-font-smoothin
 .kick i { font-style: normal; opacity: .6; }
 h1 { font-size: 40px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; margin-top: 10px; }
 .role { font-size: 15.5px; font-weight: 300; margin-top: 4px; }
-.contact { display: grid; grid-template-columns: max-content max-content; gap: 3px 22px; margin-top: 12px; font-size: 10.5px; color: rgba(243,240,255,.8); }
+.contact { display: grid; grid-template-columns: max-content max-content max-content; gap: 3px 22px; margin-top: 12px; font-size: 10.5px; color: rgba(243,240,255,.8); }
 .contact span { white-space: nowrap; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 48px; transform: translateY(-24px); background: #fff; border-radius: 14px; box-shadow: 0 12px 30px rgba(17,13,51,.12); }
 .stat { padding: 13px 16px 12px; border-left: 1px solid #ECE8F8; }
@@ -172,8 +172,8 @@ def build(L):
             ul = '<ul>' + ''.join(f'<li>{b}</li>' for b in bullets) + '</ul>' if bullets else ''
             jobs += (f'<div class="job"><div class="jh"><b>{co} <small>{where}</small></b><i>{yrs}</i></div>{rr}{ul}</div>')
     proj = ''.join(f'<b>{a}</b><p>{b}</p>' for a, b in c['projects'])
-    contact = ''.join(f'<span>{x}</span>' for x in ['andbonillalopez@gmail.com', 'linkedin.com/in/andreabonilla-design', '+503 7911-9681',
-                                                       'behance.net/andreabonilla3'])
+    contact = ''.join(f'<span>{x}</span>' for x in ['andbonillalopez@gmail.com', '+503 7911-9681', 'IG @andbonilla__',
+                                                       'linkedin.com/in/andreabonilla-design', 'behance.net/andreabonilla3'])
     stats = ''.join(f'<div class="stat"><b>{n}</b><span>{t}</span></div>' for n, t in c['stats'])
     return f"""<!doctype html><html lang="{c['lang']}"><head><meta charset="utf-8"><title>{c['title']}</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">

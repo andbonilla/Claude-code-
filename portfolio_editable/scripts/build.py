@@ -992,6 +992,7 @@ IC = {
  'phone': '<path d="M7.2 3.8l2.6 3.6-1.7 2.2c1 2.2 2.7 3.9 4.9 4.9l2.2-1.7 3.6 2.6-1.3 3.2c-.3.6-.9.9-1.5.8C9.8 18.6 5.4 14.2 4.6 8c-.1-.6.2-1.2.8-1.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
  'in': '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5v6M8 7.6v.2M11.5 16.5v-6M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1.9 2.1 2.6v3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
  'be': '<path d="M3.5 7h4.6c1.6 0 2.6.8 2.6 2.1 0 1-.6 1.6-1.4 1.9 1.1.3 1.8 1.1 1.8 2.3 0 1.6-1.2 2.7-3 2.7H3.5zM3.5 11h4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.6 12.8h6.6c0-2.2-1.3-3.6-3.3-3.6s-3.4 1.5-3.4 3.6 1.4 3.6 3.4 3.6c1.4 0 2.4-.6 2.9-1.7M14.6 7h4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ 'ig': '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/>',
  'pin': '<path d="M12 20.5s-6.5-6.1-6.5-10.8a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10.8-6.5 10.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/>',
 }
 def crow(icon, text):
@@ -999,11 +1000,12 @@ def crow(icon, text):
 page('obj_spiral2', f'''
 <h1 class="xxl pos" style="left:96px;top:150px;font-size:160px"><b>Thanks</b><br><span class="light">for watching.</span></h1>
 <p class="sub pos end-lead" style="left:100px;top:560px;width:640px">Thanks for going through this portfolio. If you have a brand, a campaign or a store in mind, let&rsquo;s create something {ellipse("together")}</p>
-<div class="end-co pos" style="left:100px;top:812px;width:640px"><em>{STAR} My company</em><b>RAKS Office</b><span>Creative house · Co-founder · raksoffice.com</span></div>
-<div class="end-list pos" style="left:840px;top:566px;width:560px">
+<div class="end-co pos" style="left:100px;top:812px;width:640px"><em>{STAR} My company</em><b>RAKS Office</b><span>raksoffice.com</span></div>
+<div class="end-list pos" style="left:840px;top:548px;width:560px">
 {crow('mail', 'andbonillalopez@gmail.com')}
 {crow('phone', '+503 7911-9681')}
 {crow('in', 'linkedin.com/in/andreabonilla-design')}
+{crow('ig', '@andbonilla__')}
 {crow('be', 'behance.net/andreabonilla3')}
 {crow('pin', 'San Salvador, SV · Remote')}
 </div>''', section='Contact', dark=0.2)
