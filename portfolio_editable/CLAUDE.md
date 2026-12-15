@@ -9,7 +9,7 @@ Contexto para Claude. Léelo completo antes de tocar nada.
   1. Regenera.
   2. Mira tú mismo las páginas afectadas en `build/shots/`.
   3. Enséñaselas antes de darlo por terminado.
-- **Privacidad:** su correo aparece en las páginas 1, 2 y 59 y en el CV, y su foto en la página 2 y en el CV. No envíes sus datos ni su foto a servicios externos sin su permiso.
+- **Privacidad:** su correo y su teléfono (+503 7911-9681) aparecen en las páginas 1, 2 y 59 y en el CV, y su foto en la página 2 y en el CV. No envíes sus datos ni su foto a servicios externos sin su permiso.
 - **Git:** no hagas commit ni push sin que ella lo apruebe explícitamente.
 
 ## Qué es este proyecto
@@ -55,7 +55,7 @@ Contexto para Claude. Léelo completo antes de tocar nada.
 | 21–38 | Advertising: L'Occitane, Krispy Kreme, Sesderma, Cuba Libre |
 | 39–46 | 3D & Motion: L'Occitane motion + Suiza, Sesderma motion, Mario Badescu (render + proceso), Labial |
 | 47–57 | Branding: Kixon, Super Teicita, Nailsy Room, LeBetique |
-| 58–59 | Motion files, Gracias / contacto |
+| 58–59 | Motion files, Gracias / contacto (correo, teléfono, LinkedIn, Behance, ubicación y su empresa RAKS Office, siguiendo la referencia que ella envió) |
 
 En la versión "Publicidad primero", Advertising va antes que E-commerce. Todo lo demás es igual.
 
@@ -69,7 +69,7 @@ En la versión "Publicidad primero", Advertising va antes que E-commerce. Todo l
 ## Pendientes
 - **Proyectos por agregar:** Calzado Cyber Monday y Tarjetas Credisiman. Ella aún no envía los archivos.
 - **CV, proyectos sin cargo asignado:** L'Occitane, Sesderma, Krispy Kreme, Cuba Libre, branding y 3D están en "Selected projects" porque no se sabe a qué trabajo corresponde cada uno. Pregúntale si los pasa bajo un cargo.
-- **CV, teléfono:** no lleva teléfono. Agrégalo si ella lo da.
+- **Instagram y web:** la página de cierre y el CV no los llevan. Agrégalos si ella los da.
 - **Errores en sus artes** (avisados, sin corregir porque son sus artes):
   - "Perzonaliza" en el mail de adidas.
   - "año.La" en Kixon.

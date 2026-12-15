@@ -987,14 +987,25 @@ page('bg_plain_m', f'''
 
 mark('thanks')
 # ---------- Thanks
+IC = {
+ 'mail': '<path d="M3.5 6.5h17v11h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+ 'phone': '<path d="M7.2 3.8l2.6 3.6-1.7 2.2c1 2.2 2.7 3.9 4.9 4.9l2.2-1.7 3.6 2.6-1.3 3.2c-.3.6-.9.9-1.5.8C9.8 18.6 5.4 14.2 4.6 8c-.1-.6.2-1.2.8-1.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+ 'in': '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5v6M8 7.6v.2M11.5 16.5v-6M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1.9 2.1 2.6v3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+ 'be': '<path d="M3.5 7h4.6c1.6 0 2.6.8 2.6 2.1 0 1-.6 1.6-1.4 1.9 1.1.3 1.8 1.1 1.8 2.3 0 1.6-1.2 2.7-3 2.7H3.5zM3.5 11h4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.6 12.8h6.6c0-2.2-1.3-3.6-3.3-3.6s-3.4 1.5-3.4 3.6 1.4 3.6 3.4 3.6c1.4 0 2.4-.6 2.9-1.7M14.6 7h4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ 'pin': '<path d="M12 20.5s-6.5-6.1-6.5-10.8a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10.8-6.5 10.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+}
+def crow(icon, text):
+    return f'<div><svg viewBox="0 0 24 24">{IC[icon]}</svg><span>{text}</span></div>'
 page('obj_spiral2', f'''
-<h1 class="xxl pos" style="left:96px;top:200px"><b>Thanks</b><br><span class="light">for watching.</span></h1>
-<p class="sub pos" style="left:100px;top:640px;width:1000px;font-size:40px">Let's create something {ellipse("together")}</p>
-<div class="thanks-contact">
-  <div><em>Email</em><span>andbonillalopez@gmail.com</span></div>
-  <div><em>Portfolio</em><span>behance.net/andreabonilla3</span></div>
-  <div><em>LinkedIn</em><span>linkedin.com/in/andreabonilla-design</span></div>
-  <div><em>Based in</em><span>San Salvador, SV · Remote</span></div>
+<h1 class="xxl pos" style="left:96px;top:150px;font-size:160px"><b>Thanks</b><br><span class="light">for watching.</span></h1>
+<p class="sub pos end-lead" style="left:100px;top:560px;width:640px">Thanks for going through this portfolio. If you have a brand, a campaign or a store in mind, let&rsquo;s create something {ellipse("together")}</p>
+<div class="end-co pos" style="left:100px;top:812px;width:640px"><em>{STAR} My company</em><b>RAKS Office</b><span>Creative house · Co-founder · raksoffice.com</span></div>
+<div class="end-list pos" style="left:840px;top:566px;width:560px">
+{crow('mail', 'andbonillalopez@gmail.com')}
+{crow('phone', '+503 7911-9681')}
+{crow('in', 'linkedin.com/in/andreabonilla-design')}
+{crow('be', 'behance.net/andreabonilla3')}
+{crow('pin', 'San Salvador, SV · Remote')}
 </div>''', section='Contact', dark=0.2)
 
 CSS = open(os.path.join(os.path.dirname(__file__), 'style.css'), encoding='utf-8').read()
